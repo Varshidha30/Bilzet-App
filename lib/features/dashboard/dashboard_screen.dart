@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/custom_card.dart';
 import 'sales_overview_screen.dart';
+import '../products/products_screen.dart';
+import '../reports/reports_screen.dart';
 
 // ── Sample data ───────────────────────────────────────────────────────────────
 
@@ -68,8 +70,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: const [
           _HomeTab(),
           SalesOverviewScreen(),
-          _Placeholder('Products', Icons.inventory_2_rounded),
-          _Placeholder('Reports', Icons.bar_chart_rounded),
+          ProductsScreen(),
+          ReportsScreen(),
           _Placeholder('More', Icons.more_horiz_rounded),
         ],
       ),
