@@ -29,21 +29,18 @@ class _SplashScreenState extends State<SplashScreen>
     _textCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 600));
 
-    _logoFade =
-        CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOut);
-    _logoScale = Tween<double>(begin: 0.75, end: 1.0).animate(
-        CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutBack));
-    _textFade =
-        CurvedAnimation(parent: _textCtrl, curve: Curves.easeOut);
-    _textSlide = Tween<Offset>(
-            begin: const Offset(0, 0.3), end: Offset.zero)
-        .animate(
-            CurvedAnimation(parent: _textCtrl, curve: Curves.easeOut));
+    _logoFade = CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOut);
+    _logoScale = Tween<double>(begin: 0.75, end: 1.0)
+        .animate(CurvedAnimation(parent: _logoCtrl, curve: Curves.easeOutBack));
+    _textFade = CurvedAnimation(parent: _textCtrl, curve: Curves.easeOut);
+    _textSlide = Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero)
+        .animate(CurvedAnimation(parent: _textCtrl, curve: Curves.easeOut));
 
     _logoCtrl.forward().then((_) => _textCtrl.forward());
 
-    _navTimer = Timer(const Duration(milliseconds: 3000),
-        () { if (mounted) context.go('/dashboard'); });
+    _navTimer = Timer(const Duration(milliseconds: 3000), () {
+      if (mounted) context.go('/dashboard');
+    });
   }
 
   @override
@@ -122,8 +119,7 @@ class _SplashScreenState extends State<SplashScreen>
                         ),
                         child: Center(
                           child: ShaderMask(
-                            shaderCallback: (bounds) =>
-                                const LinearGradient(
+                            shaderCallback: (bounds) => const LinearGradient(
                               colors: [Color(0xFF1565D8), Color(0xFF0A3272)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -243,8 +239,7 @@ class _WavePainter extends CustomPainter {
     for (double x = 0; x <= size.width; x++) {
       path1.lineTo(
         x,
-        size.height * 0.5 +
-            math.sin((x / size.width) * 2 * math.pi) * 30,
+        size.height * 0.5 + math.sin((x / size.width) * 2 * math.pi) * 30,
       );
     }
     path1.lineTo(size.width, size.height);

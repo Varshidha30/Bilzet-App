@@ -143,8 +143,7 @@ class _SalesOverviewScreenState extends State<SalesOverviewScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('Total Sales',
-                  style: TextStyle(
-                      fontSize: 13, color: AppColors.textMedium)),
+                  style: TextStyle(fontSize: 13, color: AppColors.textMedium)),
               const SizedBox(height: 6),
               Text(
                 d.totalSales,
@@ -156,8 +155,7 @@ class _SalesOverviewScreenState extends State<SalesOverviewScreen> {
             ],
           ),
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               color: AppColors.success.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
@@ -244,8 +242,8 @@ class _SalesOverviewScreenState extends State<SalesOverviewScreen> {
           ),
           const SizedBox(height: 10),
           Text(s.label,
-              style: const TextStyle(
-                  fontSize: 11, color: AppColors.textMedium)),
+              style:
+                  const TextStyle(fontSize: 11, color: AppColors.textMedium)),
           const SizedBox(height: 4),
           Text(s.value,
               style: const TextStyle(
@@ -315,8 +313,8 @@ class _TrendPainter extends CustomPainter {
     for (int i = 0; i < pts.length - 1; i++) {
       final cp1 = Offset((pts[i].dx + pts[i + 1].dx) / 2, pts[i].dy);
       final cp2 = Offset((pts[i].dx + pts[i + 1].dx) / 2, pts[i + 1].dy);
-      fillPath.cubicTo(cp1.dx, cp1.dy, cp2.dx, cp2.dy,
-          pts[i + 1].dx, pts[i + 1].dy);
+      fillPath.cubicTo(
+          cp1.dx, cp1.dy, cp2.dx, cp2.dy, pts[i + 1].dx, pts[i + 1].dy);
     }
     fillPath.lineTo(size.width, size.height);
     fillPath.close();
@@ -348,8 +346,8 @@ class _TrendPainter extends CustomPainter {
     for (int i = 0; i < pts.length - 1; i++) {
       final cp1 = Offset((pts[i].dx + pts[i + 1].dx) / 2, pts[i].dy);
       final cp2 = Offset((pts[i].dx + pts[i + 1].dx) / 2, pts[i + 1].dy);
-      linePath.cubicTo(cp1.dx, cp1.dy, cp2.dx, cp2.dy,
-          pts[i + 1].dx, pts[i + 1].dy);
+      linePath.cubicTo(
+          cp1.dx, cp1.dy, cp2.dx, cp2.dy, pts[i + 1].dx, pts[i + 1].dy);
     }
 
     final linePaint = Paint()

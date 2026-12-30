@@ -217,8 +217,7 @@ class _HomeTab extends StatelessWidget {
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.store_rounded,
-                        color: Colors.white, size: 14),
+                    Icon(Icons.store_rounded, color: Colors.white, size: 14),
                     SizedBox(width: 4),
                     Text('Store',
                         style: TextStyle(
@@ -250,8 +249,7 @@ class _HomeTab extends StatelessWidget {
           const SizedBox(height: 10),
           // Growth badge
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: const Color(0xFF18A957).withValues(alpha: 0.28),
               borderRadius: BorderRadius.circular(10),
@@ -259,8 +257,7 @@ class _HomeTab extends StatelessWidget {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.trending_up_rounded,
-                    color: Colors.white, size: 15),
+                Icon(Icons.trending_up_rounded, color: Colors.white, size: 15),
                 SizedBox(width: 5),
                 Text(
                   '+12.4% vs yesterday',
@@ -290,8 +287,7 @@ class _HomeTab extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(
-                    color:
-                        AppColors.primary.withValues(alpha: 0.1),
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(Icons.receipt_long_rounded,
@@ -308,8 +304,7 @@ class _HomeTab extends StatelessWidget {
                             color: AppColors.navy)),
                     Text('Invoices',
                         style: TextStyle(
-                            fontSize: 11,
-                            color: AppColors.textMedium)),
+                            fontSize: 11, color: AppColors.textMedium)),
                   ],
                 ),
               ],
@@ -342,8 +337,7 @@ class _HomeTab extends StatelessWidget {
                             color: AppColors.navy)),
                     Text('Customers',
                         style: TextStyle(
-                            fontSize: 11,
-                            color: AppColors.textMedium)),
+                            fontSize: 11, color: AppColors.textMedium)),
                   ],
                 ),
               ],
@@ -359,21 +353,27 @@ class _HomeTab extends StatelessWidget {
   Widget _sectionLabel(String title) => Text(
         title,
         style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: AppColors.navy),
+            fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.navy),
       );
 
   // ── Quick Actions grid ────────────────────────────────────────────────────
 
   static const _actions = [
-    _QA(icon: Icons.note_add_rounded, label: 'New\nInvoice',
+    _QA(
+        icon: Icons.note_add_rounded,
+        label: 'New\nInvoice',
         color: Color(0xFF1565D8)),
-    _QA(icon: Icons.point_of_sale_rounded, label: 'POS',
+    _QA(
+        icon: Icons.point_of_sale_rounded,
+        label: 'POS',
         color: Color(0xFF7B1FA2)),
-    _QA(icon: Icons.add_box_rounded, label: 'Add\nProduct',
+    _QA(
+        icon: Icons.add_box_rounded,
+        label: 'Add\nProduct',
         color: Color(0xFF00897B)),
-    _QA(icon: Icons.person_add_alt_1_rounded, label: 'Add\nCustomer',
+    _QA(
+        icon: Icons.person_add_alt_1_rounded,
+        label: 'Add\nCustomer',
         color: Color(0xFFF57C00)),
   ];
 
@@ -454,8 +454,7 @@ class _HomeTab extends StatelessWidget {
                     const Flexible(
                       child: Text('Total Revenue',
                           style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.textMedium)),
+                              fontSize: 11, color: AppColors.textMedium)),
                     ),
                   ],
                 ),
@@ -491,8 +490,7 @@ class _HomeTab extends StatelessWidget {
                     const Flexible(
                       child: Text('Total Orders',
                           style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.textMedium)),
+                              fontSize: 11, color: AppColors.textMedium)),
                     ),
                   ],
                 ),
@@ -630,8 +628,7 @@ class _Placeholder extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon,
-                size: 56,
-                color: AppColors.primary.withValues(alpha: 0.3)),
+                size: 56, color: AppColors.primary.withValues(alpha: 0.3)),
             const SizedBox(height: 16),
             Text(name,
                 style: const TextStyle(
@@ -640,8 +637,7 @@ class _Placeholder extends StatelessWidget {
                     color: AppColors.textMedium)),
             const SizedBox(height: 8),
             const Text('Coming in a future module',
-                style: TextStyle(
-                    fontSize: 13, color: AppColors.textLight)),
+                style: TextStyle(fontSize: 13, color: AppColors.textLight)),
           ],
         ),
       ),
@@ -691,10 +687,7 @@ class _NotificationBell extends StatelessWidget {
 // ── Data classes ──────────────────────────────────────────────────────────────
 
 class _QA {
-  const _QA(
-      {required this.icon,
-      required this.label,
-      required this.color});
+  const _QA({required this.icon, required this.label, required this.color});
   final IconData icon;
   final String label;
   final Color color;
