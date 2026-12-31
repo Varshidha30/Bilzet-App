@@ -4,6 +4,7 @@ import '../../shared/widgets/custom_card.dart';
 import 'sales_overview_screen.dart';
 import '../products/products_screen.dart';
 import '../reports/reports_screen.dart';
+import '../more/more_screen.dart';
 
 // ── Sample data ───────────────────────────────────────────────────────────────
 
@@ -72,23 +73,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
           SalesOverviewScreen(),
           ProductsScreen(),
           ReportsScreen(),
-          _Placeholder('More', Icons.more_horiz_rounded),
+          MoreScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _tab,
         onTap: (i) => setState(() => _tab = i),
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.white,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textMedium,
+        selectedLabelStyle: const TextStyle(
+            fontSize: 11, fontWeight: FontWeight.w600),
+        unselectedLabelStyle: const TextStyle(fontSize: 11),
+        elevation: 12,
         items: const [
           BottomNavigationBarItem(
-              icon: Icon(Icons.home_rounded), label: 'Home'),
+              icon: Icon(Icons.home_outlined),
+              activeIcon: Icon(Icons.home_rounded),
+              label: 'Home'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.receipt_long_rounded), label: 'Sales'),
+              icon: Icon(Icons.receipt_long_outlined),
+              activeIcon: Icon(Icons.receipt_long_rounded),
+              label: 'Sales'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.inventory_2_rounded), label: 'Products'),
+              icon: Icon(Icons.inventory_2_outlined),
+              activeIcon: Icon(Icons.inventory_2_rounded),
+              label: 'Products'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.bar_chart_rounded), label: 'Reports'),
+              icon: Icon(Icons.bar_chart_outlined),
+              activeIcon: Icon(Icons.bar_chart_rounded),
+              label: 'Reports'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.more_horiz_rounded), label: 'More'),
+              icon: Icon(Icons.more_horiz_rounded),
+              label: 'More'),
         ],
       ),
     );
@@ -608,38 +626,6 @@ class _HomeTab extends StatelessWidget {
                 ),
               ],
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Placeholder tabs ──────────────────────────────────────────────────────────
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.name, this.icon);
-  final String name;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon,
-                size: 56, color: AppColors.primary.withValues(alpha: 0.3)),
-            const SizedBox(height: 16),
-            Text(name,
-                style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textMedium)),
-            const SizedBox(height: 8),
-            const Text('Coming in a future module',
-                style: TextStyle(fontSize: 13, color: AppColors.textLight)),
           ],
         ),
       ),
