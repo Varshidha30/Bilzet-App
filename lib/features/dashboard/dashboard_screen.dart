@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/custom_card.dart';
@@ -6,8 +6,9 @@ import 'sales_overview_screen.dart';
 import '../products/products_screen.dart';
 import '../reports/reports_screen.dart';
 import '../more/more_screen.dart';
+import '../expenses/screens/expenses_dashboard_screen.dart';
 
-// ── Sample data ───────────────────────────────────────────────────────────────
+// â”€â”€ Sample data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _Transaction {
   const _Transaction({
@@ -29,29 +30,29 @@ const _transactions = [
       id: 'INV-000428',
       customer: 'Ramesh Traders',
       time: 'Today, 2:45 PM',
-      amount: '₹5,320.00',
+      amount: 'â‚¹5,320.00',
       paid: true),
   _Transaction(
       id: 'INV-000427',
       customer: 'Lakshmi Stores',
       time: 'Today, 1:20 PM',
-      amount: '₹2,180.00',
+      amount: 'â‚¹2,180.00',
       paid: true),
   _Transaction(
       id: 'INV-000426',
       customer: 'Siva Supermarket',
       time: 'Today, 11:05 AM',
-      amount: '₹8,750.00',
+      amount: 'â‚¹8,750.00',
       paid: true),
   _Transaction(
       id: 'INV-000425',
       customer: 'Anand Provision',
       time: 'Today, 10:12 AM',
-      amount: '₹1,420.00',
+      amount: 'â‚¹1,420.00',
       paid: true),
 ];
 
-// ── Root screen with bottom nav ───────────────────────────────────────────────
+// â”€â”€ Root screen with bottom nav â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -72,6 +73,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: const [
           _HomeTab(),
           SalesOverviewScreen(),
+          ExpensesDashboardScreen(),
           ProductsScreen(),
           ReportsScreen(),
           MoreScreen(),
@@ -98,6 +100,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               activeIcon: Icon(Icons.receipt_long_rounded),
               label: 'Sales'),
           BottomNavigationBarItem(
+              icon: Icon(Icons.account_balance_wallet_outlined),
+              activeIcon: Icon(Icons.account_balance_wallet_rounded),
+              label: 'Expenses'),
+          BottomNavigationBarItem(
               icon: Icon(Icons.inventory_2_outlined),
               activeIcon: Icon(Icons.inventory_2_rounded),
               label: 'Products'),
@@ -113,7 +119,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 }
 
-// ── Home Tab ──────────────────────────────────────────────────────────────────
+// â”€â”€ Home Tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _HomeTab extends StatelessWidget {
   const _HomeTab();
@@ -147,7 +153,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Header ────────────────────────────────────────────────────────────────
+  // â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _header() {
     return Row(
@@ -192,7 +198,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Today's Sales Hero Card ───────────────────────────────────────────────
+  // â”€â”€ Today's Sales Hero Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _salesHeroCard() {
     return Container(
@@ -258,7 +264,7 @@ class _HomeTab extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           const Text(
-            '₹42,760.00',
+            'â‚¹42,760.00',
             style: TextStyle(
               color: Colors.white,
               fontSize: 34,
@@ -294,7 +300,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Invoices + Customers ──────────────────────────────────────────────────
+  // â”€â”€ Invoices + Customers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _invoicesCustomersRow() {
     return Builder(
@@ -376,7 +382,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Section label ─────────────────────────────────────────────────────────
+  // â”€â”€ Section label â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _sectionLabel(String title) => Text(
         title,
@@ -384,7 +390,7 @@ class _HomeTab extends StatelessWidget {
             fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.navy),
       );
 
-  // ── Quick Actions grid ────────────────────────────────────────────────────
+  // â”€â”€ Quick Actions grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   static const _actions = [
     _QA(
@@ -466,7 +472,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Summary mini-cards ────────────────────────────────────────────────────
+  // â”€â”€ Summary mini-cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _summaryRow() {
     return Row(
@@ -497,7 +503,7 @@ class _HomeTab extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                const Text('₹42,760',
+                const Text('â‚¹42,760',
                     style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -546,7 +552,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Recent header ─────────────────────────────────────────────────────────
+  // â”€â”€ Recent header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _recentHeader() {
     return Builder(
@@ -574,7 +580,7 @@ class _HomeTab extends StatelessWidget {
     );
   }
 
-  // ── Transaction tile ──────────────────────────────────────────────────────
+  // â”€â”€ Transaction tile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _txTile(_Transaction t) {
     return Padding(
@@ -653,7 +659,7 @@ class _HomeTab extends StatelessWidget {
   }
 }
 
-// ── Notification bell widget ──────────────────────────────────────────────────
+// â”€â”€ Notification bell widget â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _NotificationBell extends StatelessWidget {
   const _NotificationBell();
@@ -692,7 +698,7 @@ class _NotificationBell extends StatelessWidget {
   }
 }
 
-// ── Data classes ──────────────────────────────────────────────────────────────
+// â”€â”€ Data classes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _QA {
   const _QA(
@@ -705,3 +711,4 @@ class _QA {
   final Color color;
   final String? route;
 }
+
